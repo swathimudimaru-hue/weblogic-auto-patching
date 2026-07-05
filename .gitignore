@@ -1,0 +1,19 @@
+# Logs and backups
+*.log
+logs/
+backups/
+
+# Patch staging artifacts
+stage/
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,35 @@
+# Central configuration for the WebLogic auto-patching scripts.
+# Adjust these values per environment (dev / test / prod).
+
+oracle:
+  # Root of the Oracle Middleware installation
+  mw_home: /u01/app/oracle/middleware
+  # WebLogic Oracle Home (contains the OPatch directory)
+  oracle_home: /u01/app/oracle/middleware
+  # OPatch binary location (defaults to $ORACLE_HOME/OPatch)
+  opatch_dir: /u01/app/oracle/middleware/OPatch
+
+domain:
+  name: base_domain
+  home: /u01/app/oracle/domains/base_domain
+  admin_server: AdminServer
+  admin_url: t3://localhost:7001
+  managed_servers:
+    - ManagedServer1
+    - ManagedServer2
+
+backup:
+  # Where pre-patch backups are stored
+  dir: /u01/backups/weblogic
+  # How many backup sets to keep before pruning the oldest
+  retention: 5
+
+patching:
+  # Directory where patch zips are unzipped before applying
+  stage_dir: /stage/patches
+  # Stop managed servers before patching when true
+  stop_servers: true
+
+logging:
+  dir: /var/log/weblogic-patching
+  level: INFO
